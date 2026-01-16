@@ -32,11 +32,11 @@ def detect_by_contours_visual(image: np.ndarray) -> list[BoundingBox]:
     boxes = []
 
     # 1. Show original image
-    show_step("Original Image", image)
+    # show_step("Original Image", image)
 
     # 2. Convert to grayscale
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    show_step("Grayscale Image", gray)
+    # show_step("Grayscale Image", gray)
 
     # 3. Adaptive thresholding
     binary = cv2.adaptiveThreshold(
@@ -47,16 +47,16 @@ def detect_by_contours_visual(image: np.ndarray) -> list[BoundingBox]:
         11,
         2
     )
-    show_step("Adaptive Threshold (Binary)", binary)
+    # show_step("Adaptive Threshold (Binary)", binary)
 
     # 4. Morphological kernel (visualized)
     kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5))
     kernel_vis = (kernel * 255).astype(np.uint8)
-    show_step("Morphological Kernel (5x5)", kernel_vis)
+    # show_step("Morphological Kernel (5x5)", kernel_vis)
 
     # 5. Dilation
     dilated = cv2.dilate(binary, kernel, iterations=2)
-    show_step("Dilated Image", dilated)
+    # show_step("Dilated Image", dilated)
 
     # 6. Find contours
     contours, _ = cv2.findContours(
@@ -68,7 +68,7 @@ def detect_by_contours_visual(image: np.ndarray) -> list[BoundingBox]:
     # Draw all contours for visualization
     contour_vis = image.copy()
     cv2.drawContours(contour_vis, contours, -1, (0, 255, 0), 2)
-    show_step(f"Detected Contours ({len(contours)})", contour_vis)
+    # show_step(f"Detected Contours ({len(contours)})", contour_vis)
 
     # 7. Filter contours & draw bounding boxes
     final_vis = image.copy()
@@ -99,14 +99,14 @@ def detect_by_contours_visual(image: np.ndarray) -> list[BoundingBox]:
             (0, 0, 255),
             2
         )
-        show_step("Contour Analysis", contour_debug)
+        # show_step("Contour Analysis", contour_debug)
 
         if rectangularity > 0.89:
             boxes.append(BoundingBox(x, y, w, h))
             cv2.rectangle(final_vis, (x, y), (x + w, y + h), (255, 0, 0), 2)
 
     # 8. Final detections
-    show_step(f"Final Bounding Boxes ({len(boxes)})", final_vis)
+    # show_step(f"Final Bounding Boxes ({len(boxes)})", final_vis)
 
     return boxes
 
@@ -114,16 +114,16 @@ def detect_by_contours_visual(image: np.ndarray) -> list[BoundingBox]:
 # -----------------------------
 # Main execution
 # -----------------------------
-if __name__ == "__main__":
-    # image_path = "../img.png"  # <-- replace with your image path
-    image_path = "../images/img_1.png"  # <-- replace with your image path
-    image = cv2.imread(image_path)
-
-    if image is None:
-        raise FileNotFoundError("Could not load image. Check path.")
-
-    boxes = detect_by_contours_visual(image)
-
-    print("Detected Bounding Boxes:")
-    for box in boxes:
-        print(box)
+# if __name__ == "__main__":
+#     # image_path = "../img.png"  # <-- replace with your image path
+#     image_path = "../images/img_1.png"  # <-- replace with your image path
+#     image = cv2.imread(image_path)
+#
+#     if image is None:
+#         raise FileNotFoundError("Could not load image. Check path.")
+#
+#     boxes = detect_by_contours_visual(image)
+#
+#     print("Detected Bounding Boxes:")
+#     for box in boxes:
+#         print(box)
