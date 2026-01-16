@@ -4,6 +4,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from test import render_page_like_screenshot
+
 # For PDF to image conversion
 try:
     import fitz  # PyMuPDF
@@ -19,7 +21,7 @@ from v1.contours1 import detect_by_contours_visual
 # -----------------------------
 # Render PDF page to image
 # -----------------------------
-def render_page(page, dpi=300) -> np.ndarray:
+def render_page(page, dpi=100) -> np.ndarray:
     zoom = dpi / 72
     mat = fitz.Matrix(zoom, zoom)
 
@@ -57,6 +59,7 @@ def process_pdf(pdf_path: str, output_dir: str):
 
         # Render page to image
         image = render_page(page)
+        # image = render_page_like_screenshot(page)
 
         # Detect contours (ONLY contour-based)
         boxes = detect_by_contours_visual(image)
@@ -71,7 +74,8 @@ def process_pdf(pdf_path: str, output_dir: str):
                 image,
                 (x, y),
                 (x + w, y + h),
-                (255, 0, 0),  # BLUE (BGR)
+                (0, 0, 0),  # BLUE (BGR)
+                # (0, 0, 0),  # BLUE (BGR) Black
                 6  # thickness (increase as needed)
             )
 

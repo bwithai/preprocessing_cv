@@ -2,6 +2,7 @@ import cv2
 import numpy as np
 from dataclasses import dataclass
 
+
 # -----------------------------
 # Data structure for bounding box
 # -----------------------------
@@ -16,13 +17,27 @@ class BoundingBox:
 # -----------------------------
 # Utility function to show images step-by-step
 # -----------------------------
-def show_step(title, image, wait_for_close=True):
+# def show_step(title, image, wait_for_close=True):
+#     """
+#     Displays an image and pauses execution until the window is closed.
+#     """
+#     cv2.imshow(title, image)
+#     cv2.waitKey(0)
+#     cv2.destroyWindow(title)
+
+
+def show_step(title, image, wait_for_close=True, win_size=(800, 600)):
     """
-    Displays an image and pauses execution until the window is closed.
+    Displays an image in a fixed-size window.
     """
+    cv2.namedWindow(title, cv2.WINDOW_NORMAL)
+    cv2.resizeWindow(title, win_size[0], win_size[1])
+
     cv2.imshow(title, image)
-    cv2.waitKey(0)
-    cv2.destroyWindow(title)
+
+    if wait_for_close:
+        cv2.waitKey(0)
+        cv2.destroyWindow(title)
 
 
 # -----------------------------
@@ -84,24 +99,24 @@ def detect_by_contours_visual(image: np.ndarray) -> list[BoundingBox]:
 
         rectangularity = contour_area / rect_area
 
-        if rectangularity < 0.89:
+        if rectangularity < 0.78:
             continue
 
         # Show individual contour analysis (optional deep debug)
-        contour_debug = image.copy()
-        cv2.rectangle(contour_debug, (x, y), (x + w, y + h), (0, 0, 255), 2)
-        cv2.putText(
-            contour_debug,
-            f"Rectangularity: {rectangularity:.2f}",
-            (x, max(y - 10, 20)),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.6,
-            (0, 0, 255),
-            2
-        )
+        # contour_debug = image.copy()
+        # cv2.rectangle(contour_debug, (x, y), (x + w, y + h), (0, 0, 255), 2)
+        # cv2.putText(
+        #     contour_debug,
+        #     f"Rectangularity: {rectangularity:.2f}",
+        #     (x, max(y - 10, 20)),
+        #     cv2.FONT_HERSHEY_SIMPLEX,
+        #     0.6,
+        #     (0, 0, 255),
+        #     2
+        # )
         # show_step("Contour Analysis", contour_debug)
 
-        if rectangularity > 0.89:
+        if rectangularity > 0.78:
             boxes.append(BoundingBox(x, y, w, h))
             cv2.rectangle(final_vis, (x, y), (x + w, y + h), (255, 0, 0), 2)
 
@@ -110,19 +125,20 @@ def detect_by_contours_visual(image: np.ndarray) -> list[BoundingBox]:
 
     return boxes
 
-
 # -----------------------------
 # Main execution
 # -----------------------------
 # if __name__ == "__main__":
 #     # image_path = "../img.png"  # <-- replace with your image path
-#     image_path = "../images/img_1.png"  # <-- replace with your image path
+#     image_path = "../output/page_050.jpg"  # <-- replace with your image path
 #     image = cv2.imread(image_path)
 #
 #     if image is None:
 #         raise FileNotFoundError("Could not load image. Check path.")
 #
 #     boxes = detect_by_contours_visual(image)
+#
+#
 #
 #     print("Detected Bounding Boxes:")
 #     for box in boxes:
