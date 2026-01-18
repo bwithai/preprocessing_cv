@@ -1,22 +1,18 @@
 import cv2
-import fitz
-import numpy as np
 
+# Read the image
+image = cv2.imread("images/page_026.jpg")
 
-def render_page_like_screenshot(page, dpi=600) -> np.ndarray:
-    # Render at high DPI
-    zoom = dpi / 72
-    mat = fitz.Matrix(zoom, zoom)
-    pix = page.get_pixmap(matrix=mat, alpha=False)
+# Convert to grayscale
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
 
-    img = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, 3)
+# Convert to pure black & white using thresholding
+_, bw = cv2.threshold(gray, 200, 255, cv2.THRESH_BINARY)
 
-    # Convert RGB → BGR for OpenCV
-    img = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
+# Save result
+cv2.imwrite("output_bw.jpg", gray)
 
-    # Optional: downscale to match real screen resolution
-    target_width = int(pix.width / 2)
-    target_height = int(pix.height / 2)
-    img = cv2.resize(img, (target_width, target_height), interpolation=cv2.INTER_NEAREST)
-
-    return img
+# Show image (optional)
+cv2.imshow("Black & White", bw)
+cv2.waitKey(0)
+cv2.destroyAllWindows()

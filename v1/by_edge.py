@@ -2,6 +2,9 @@ import cv2
 import numpy as np
 from dataclasses import dataclass
 
+from v1.utils import show_step
+
+
 # -----------------------------
 # Data structure
 # -----------------------------
@@ -11,15 +14,6 @@ class BoundingBox:
     y: int
     w: int
     h: int
-
-
-# -----------------------------
-# Visualization helper
-# -----------------------------
-def show_step(title, image):
-    cv2.imshow(title, image)
-    cv2.waitKey(0)
-    cv2.destroyWindow(title)
 
 
 # -----------------------------
@@ -100,7 +94,7 @@ def detect_by_edges_visual(image: np.ndarray) -> list[BoundingBox]:
 # Main
 # -----------------------------
 if __name__ == "__main__":
-    image_path = "../images/img.png"  # <-- change this
+    image_path = "../images/page_018.jpg"  # <-- change this
     image = cv2.imread(image_path)
 
     if image is None:

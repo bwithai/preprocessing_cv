@@ -4,7 +4,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from test import render_page_like_screenshot
+from v1.utils import validate_detection
 
 # For PDF to image conversion
 try:
@@ -21,7 +21,7 @@ from v1.contours1 import detect_by_contours_visual
 # -----------------------------
 # Render PDF page to image
 # -----------------------------
-def render_page(page, dpi=100) -> np.ndarray:
+def render_page(page, dpi=80) -> np.ndarray:
     zoom = dpi / 72
     mat = fitz.Matrix(zoom, zoom)
 
@@ -68,15 +68,17 @@ def process_pdf(pdf_path: str, output_dir: str):
 
         # Draw bounding boxes (BLUE, thicker)
         for box in boxes:
+            if not validate_detection(box, image.shape):
+                continue
             x, y, w, h = box.x, box.y, box.w, box.h
 
             cv2.rectangle(
                 image,
                 (x, y),
                 (x + w, y + h),
-                (0, 0, 0),  # BLUE (BGR)
+                (0, 255, 0),  # BLUE (BGR)
                 # (0, 0, 0),  # BLUE (BGR) Black
-                6  # thickness (increase as needed)
+                3  # thickness (increase as needed)
             )
 
         # Save output image
